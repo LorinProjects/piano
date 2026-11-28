@@ -27,6 +27,9 @@
     </header>
 
     <main class="home-body">
+      <h2>Cours</h2>
+      <div id="lesson-list" class="exercise-list"></div>
+
       <h2>Exercices</h2>
       <div id="exercise-list" class="exercise-list"></div>
 
@@ -95,6 +98,30 @@
     </footer>
   </section>
 
+  <!-- ===== Cours ===== -->
+  <section id="screen-lesson" class="screen" hidden>
+    <header class="quiz-head">
+      <button type="button" id="btn-lesson-quit" class="icon-btn" aria-label="Fermer le cours">✕</button>
+      <div class="progress"><div id="lesson-progress" class="progress-fill lesson-fill"></div></div>
+      <span id="lesson-count" class="lesson-count"></span>
+    </header>
+
+    <main class="lesson-body">
+      <h1 id="lesson-title" class="lesson-title"></h1>
+      <div id="lesson-visual" class="lesson-visual"></div>
+      <p id="lesson-text" class="lesson-text"></p>
+      <div class="lesson-actions">
+        <button type="button" id="lesson-play" class="choice small">🔊 Écouter</button>
+        <button type="button" id="lesson-practice" class="btn btn-primary">S'entraîner</button>
+      </div>
+    </main>
+
+    <footer class="bottom-bar lesson-nav">
+      <button type="button" id="btn-lesson-prev" class="btn btn-secondary">Précédent</button>
+      <button type="button" id="btn-lesson-next" class="btn btn-primary">Suivant</button>
+    </footer>
+  </section>
+
   <!-- ===== Résultats ===== -->
   <section id="screen-results" class="screen" hidden>
     <main class="results-body">
@@ -120,6 +147,7 @@
   <script src="../js/musique.js"></script>
   <script src="../js/dessin.js"></script>
   <script src="exercices.js"></script>
+  <script src="lecons.js"></script>
   <script src="jeu.js"></script>
 </body>
 </html>

@@ -4,12 +4,13 @@
  * la version en cache et on la met à jour en arrière-plan (la nouvelle version
  * est utilisée au lancement suivant).
  */
-const CACHE = 'piano-jeu-v2';
+const CACHE = 'piano-jeu-v3';
 const ASSETS = [
   './',
   'index.html',
   'jeu.css',
   'exercices.js',
+  'lecons.js',
   'jeu.js',
   'manifest.webmanifest',
   'icones/icone.svg',

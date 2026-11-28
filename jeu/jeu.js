@@ -13,7 +13,7 @@ const DEFAULT_SETTINGS = {
   sound: true,
   length: 10,
 };
-const DEFAULT_PROGRESS = { xp: 0, streak: 0, lastDay: null, bestCombo: 0, sessions: 0, questions: {} };
+const DEFAULT_PROGRESS = { xp: 0, streak: 0, lastDay: null, bestCombo: 0, sessions: 0, questions: {}, lessons: {} };
 const XP_FIRST_TRY = 10;
 const XP_RETRY = 5;
 const PRAISES = ['Bravo !', 'Excellent !', 'Parfait !', 'Bien joué !', 'Super !'];
@@ -178,6 +178,7 @@ function renderHome() {
 
   $('#stat-streak').textContent = currentStreak(progress, dayKey());
   $('#stat-xp').textContent = progress.xp;
+  renderLessonList();
 
   const pool = buildPool(settings);
   $('#btn-start').disabled = pool.length === 0;
@@ -188,11 +189,13 @@ function renderHome() {
 
 /* ---------- Séance ---------- */
 
-function startSession() {
-  const pool = buildPool(settings);
+// config : réglages de la séance (ceux de l'accueil, ou ceux d'une leçon pour s'entraîner).
+function startSession(config = settings) {
+  const pool = buildPool(config);
   if (!pool.length) return;
-  const questions = pickQuestions(pool, settings.length, progress.questions);
+  const questions = pickQuestions(pool, config.length, progress.questions);
   session = {
+    config,
     queue: questions.map((q) => ({ q, retry: false })),
     total: questions.length,
     done: 0,
@@ -275,11 +278,11 @@ function renderQuestion() {
   switch (q.type) {
     case 'A':
       visual.innerHTML = staffSVG(q.clef, [{ step: q.step, acc: q.acc }]);
-      answer.innerHTML = letterKeypad(settings.accidentals);
+      answer.innerHTML = letterKeypad(session.config.accidentals);
       break;
     case 'B':
       visual.innerHTML = keyboardSVG({ ...GENERIC_KEYBOARD, highlight: q.midi, whiteHeight: 60 });
-      answer.innerHTML = letterKeypad(settings.accidentals);
+      answer.innerHTML = letterKeypad(session.config.accidentals);
       break;
     case 'C':
       visual.innerHTML = staffSVG(q.clef, [{ step: q.step, acc: q.acc }]);
@@ -318,7 +321,7 @@ function renderQuestion() {
         + '</div>'
         + '<p class="legend">D\'abord le Do de référence, puis la note mystère</p>'
         + '</div>';
-      answer.innerHTML = letterKeypad(settings.accidentals);
+      answer.innerHTML = letterKeypad(session.config.accidentals);
       playListening(q);
       break;
     default:
@@ -568,8 +571,8 @@ function init() {
   buildHome();
   renderHome();
 
-  $('#btn-start').addEventListener('click', startSession);
-  $('#btn-again').addEventListener('click', startSession);
+  $('#btn-start').addEventListener('click', () => startSession(settings));
+  $('#btn-again').addEventListener('click', () => startSession(session ? session.config : settings));
   $('#btn-home').addEventListener('click', () => { renderHome(); showScreen('home'); });
   $('#btn-quit').addEventListener('click', quitSession);
   $('#btn-check').addEventListener('click', () => {
@@ -578,6 +581,7 @@ function init() {
   });
   $('#q-answer').addEventListener('click', onAnswerTap);
   $('#q-visual').addEventListener('click', onAnswerTap);
+  initLessons();
 
   if ('serviceWorker' in navigator && window.isSecureContext && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('sw.js').catch(() => {});

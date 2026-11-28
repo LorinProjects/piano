@@ -35,21 +35,25 @@ function glyph(name, x, y, cls = '') {
  * notes : [{ step, acc, x?, cls? }] où step vaut 0 pour la 1re ligne, 8 pour la 5e ligne,
  * et sort de cet intervalle pour les notes hors de la portée (lignes supplémentaires).
  * x impose la position horizontale de la note, cls ajoute une classe CSS (couleur).
- * options : largeur et cadre vertical minimal de l'image.
+ * clefKey peut être null (portée sans clé).
+ * options : largeur et cadre vertical minimal de l'image, début des lignes (lineStart),
+ * éléments SVG à dessiner sous la portée (under) ou par-dessus (over).
  */
-function staffSVG(clefKey, notes, { width = 96, top: minTop = -16, bottom: minBottom = 58 } = {}) {
-  const clef = CLEFS[clefKey];
+function staffSVG(clefKey, notes, {
+  width = 96, top: minTop = -16, bottom: minBottom = 58, lineStart = 0, under = '', over = '',
+} = {}) {
+  const clef = clefKey ? CLEFS[clefKey] : null;
   // Cadre commun à toutes les portées (même échelle d'une carte à l'autre),
   // agrandi seulement si une note ou une altération en déborde.
   let top = minTop;
   let bottom = minBottom;
-  const parts = [];
+  const parts = [under];
 
   for (let i = 0; i < 5; i++) {
     const y = i * SPACE;
-    parts.push(`<line class="staff-line" x1="0" x2="${width}" y1="${y}" y2="${y}"/>`);
+    parts.push(`<line class="staff-line" x1="${lineStart}" x2="${width}" y1="${y}" y2="${y}"/>`);
   }
-  parts.push(glyph(clef.glyph, 3, stepY(clef.glyphStep)));
+  if (clef) parts.push(glyph(clef.glyph, 3, stepY(clef.glyphStep)));
 
   const xs = notes.length === 1 ? [57] : notes.map((_, i) => 44 + i * 32);
   notes.forEach((note, i) => {
@@ -80,6 +84,7 @@ function staffSVG(clefKey, notes, { width = 96, top: minTop = -16, bottom: minBo
     bottom = Math.max(bottom, y2 + 1, y + SPACE / 2 + 1);
   });
 
+  parts.push(over);
   return `<svg class="staff" viewBox="0 ${top} ${width} ${bottom - top}" role="img">${parts.join('')}</svg>`;
 }
 

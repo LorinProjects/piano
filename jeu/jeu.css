@@ -430,6 +430,70 @@ input:checked + .switch::after { transform: translateX(20px); }
   to { opacity: 1; transform: none; }
 }
 
+/* ---------- Cours ---------- */
+
+.lesson-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 2px 0 var(--line);
+  text-align: left;
+  cursor: pointer;
+}
+.lesson-row:active { transform: translateY(2px); box-shadow: none; }
+.lesson-badge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent);
+  font-size: 18px;
+  font-weight: 800;
+  color: #fff;
+}
+.lesson-state { flex: none; width: 28px; font-size: 24px; font-weight: 800; text-align: center; color: var(--line-dark); }
+.lesson-state.done { color: var(--green); }
+
+.lesson-count { flex: none; min-width: 52px; font-size: 14px; font-weight: 700; text-align: right; color: var(--muted); }
+.lesson-fill { background: var(--accent); }
+
+.lesson-body { flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 8px 20px 18px; touch-action: pan-y; }
+.lesson-title { margin-top: 6px; font-size: 30px; }
+.lesson-visual { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.lesson-visual .staff { width: 100%; max-height: 30vh; }
+.lesson-visual .grand { display: flex; flex-direction: column; width: 100%; }
+.lesson-visual .grand .staff { max-height: 16vh; }
+.lesson-kbd { width: 100%; margin-top: 8px; }
+.lesson-kbd .keyboard { display: block; width: 100%; }
+.big-clefs { display: flex; gap: 40px; padding: 20px 0; }
+.big-clefs .clef-icon { width: auto; height: 120px; fill: var(--ink); }
+.lesson-text { margin: 0; font-size: 18px; line-height: 1.5; }
+.lesson-actions { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.lesson-actions .choice { padding: 10px 18px; }
+.lesson-nav { display: flex; gap: 12px; }
+.lesson-nav .btn { flex: 1; }
+
+/* Dessins des leçons */
+.band { fill: #fff0e6; }
+.band-strong { fill: rgba(217, 72, 15, .25); }
+.num { font-size: 7px; font-weight: 800; fill: var(--accent); }
+.staff .label { font-size: 6.5px; font-weight: 700; fill: var(--muted); }
+.staff .label.hl { fill: var(--accent); }
+.staff .label.blue { fill: var(--blue); }
+.note.hl { fill: var(--accent); }
+.note.hl .ledger-line { stroke: var(--accent); }
+.note.blue { fill: var(--blue); }
+.note.dim { fill: #b3b8c0; }
+.note.dim .ledger-line { stroke: #b3b8c0; }
+
 /* ---------- Résultats ---------- */
 
 .results-body {

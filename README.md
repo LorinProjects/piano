@@ -54,6 +54,13 @@ Le numéro en bas à droite de chaque carte (A01, B07…) permet de les ranger.
 Le dossier `jeu/` contient une petite appli d'entraînement façon Duolingo, à
 installer sur le téléphone (application web installable, utilisable hors connexion).
 
+- **Cours** : des leçons à faire défiler (Suivant / Précédent, ou en glissant le doigt),
+  avec la portée, le clavier et le son de chaque note :
+  1. *La portée* : lignes, interlignes, notes, aigu / grave, lignes supplémentaires, clés, do central ;
+  2. *La clé de sol* : le repère Sol, puis chaque note du do central au Sol aigu, les lignes,
+     les interlignes, un récapitulatif et un bouton « S'entraîner » (exercice A en clé de sol) ;
+  3. *La clé de fa* : même principe à partir du repère Fa.
+  Une leçon terminée est cochée ✓ sur l'accueil.
 - On coche les exercices, les clés, les **notes** à travailler (Do … Si), les options,
   puis « Commencer ».
 - Seule la question est affichée ; on répond en touchant :
@@ -102,6 +109,7 @@ force les téléphones à tout recharger ; sinon la nouvelle version arrive au l
 - `jeu/index.html`, `jeu/jeu.css`: écrans du jeu.
 - `jeu/exercices.js`: questions possibles, tirage, vérification des réponses (sans affichage).
 - `jeu/jeu.js`: interactions, sons, progression.
+- `jeu/lecons.js`: contenu et affichage des cours.
 - `jeu/sw.js`, `jeu/manifest.webmanifest`, `jeu/icones/`: installation sur téléphone et mode hors connexion.
 - `outils/fichier-unique.py`: construit la version « un seul fichier » du jeu (`dist/`).
 
