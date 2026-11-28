@@ -68,6 +68,9 @@ function audio(force = false) {
   return audioCtx;
 }
 
+// Sons en cours ou programmés, pour pouvoir les couper quand on change d'écran.
+const activeVoices = new Set();
+
 function tone(freq, start, duration, { type = 'sine', volume = 0.2, force = false } = {}) {
   const ctx = audio(force);
   if (!ctx) return;
@@ -82,6 +85,26 @@ function tone(freq, start, duration, { type = 'sine', volume = 0.2, force = fals
   osc.connect(gain).connect(ctx.destination);
   osc.start(t0);
   osc.stop(t0 + duration + 0.05);
+  const voice = { osc, gain };
+  activeVoices.add(voice);
+  osc.onended = () => activeVoices.delete(voice);
+}
+
+// Coupe tous les sons en cours ou programmés (fondu très court pour éviter un « clic »).
+function stopAllSounds() {
+  if (!audioCtx) return;
+  const now = audioCtx.currentTime;
+  for (const { osc, gain } of activeVoices) {
+    gain.gain.cancelScheduledValues(now);
+    gain.gain.setValueAtTime(Math.max(gain.gain.value, 0.0001), now);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.03);
+    try {
+      osc.stop(now + 0.04);
+    } catch (e) {
+      // déjà arrêté : le fondu suffit
+    }
+  }
+  activeVoices.clear();
 }
 
 // Son proche d'une corde frappée : fondamentale + deux harmoniques qui s'éteignent.
@@ -94,6 +117,7 @@ function playNote(midi, start = 0, force = false) {
 
 // Exercice à l'oreille : le Do de référence puis la note mystère.
 function playListening(q, which = 'both') {
+  stopAllSounds();
   if (which !== 'note') playNote(REFERENCE_MIDI, 0, true);
   if (which !== 'ref') playNote(q.midi, which === 'both' ? 1 : 0, true);
 }
@@ -214,6 +238,7 @@ function startSession(config = settings) {
 }
 
 function nextQuestion() {
+  stopAllSounds();   // la note de la réponse précédente ne doit pas déborder sur la question suivante
   if (!session.queue.length) {
     finishSession();
     return;
@@ -484,6 +509,7 @@ function showCorrection(q, a, ok) {
 }
 
 function checkCurrent() {
+  stopAllSounds();   // ex. la note mystère encore en train de jouer
   const item = session.current;
   const { q } = item;
   const a = session.answer;
@@ -555,12 +581,14 @@ function finishSession() {
   }).join('');
 
   showScreen('results');
+  stopAllSounds();
   playFanfare();
 }
 
 function quitSession() {
   if (session && session.done > 0 && !window.confirm('Quitter la séance ? Les points de cette séance seront perdus.')) return;
   session = null;
+  stopAllSounds();
   renderHome();
   showScreen('home');
 }

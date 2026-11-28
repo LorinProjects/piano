@@ -293,6 +293,7 @@ function renderLessonList() {
 }
 
 function playSlideSound(force) {
+  stopAllSounds();   // appuyer plusieurs fois ne doit pas empiler les sons
   const notes = lesson.def.slides[lesson.index].sound || [];
   const gap = notes.length > 6 ? 0.32 : 0.45;
   notes.forEach((midi, i) => playNote(midi, i * gap, force));
@@ -306,6 +307,7 @@ function openLesson(id) {
 }
 
 function renderSlide() {
+  stopAllSounds();
   const { def, index } = lesson;
   const slide = def.slides[index];
   const last = index === def.slides.length - 1;
@@ -352,6 +354,7 @@ function goToSlide(delta) {
 }
 
 function closeLesson() {
+  stopAllSounds();
   lesson = null;
   renderHome();
   showScreen('home');
