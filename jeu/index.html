@@ -30,6 +30,16 @@
       <h2>Cours</h2>
       <div id="lesson-list" class="exercise-list"></div>
 
+      <h2>Entraînement libre</h2>
+      <button type="button" id="btn-free" class="lesson-row">
+        <span class="lesson-badge free-badge" aria-hidden="true">♪</span>
+        <span class="ex-text">
+          <span class="ex-title">Clavier et portée</span>
+          <span class="ex-desc">Touche une touche ou la portée pour voir la note</span>
+        </span>
+        <span class="lesson-state" aria-hidden="true">›</span>
+      </button>
+
       <h2>Exercices</h2>
       <div id="exercise-list" class="exercise-list"></div>
 
@@ -122,6 +132,30 @@
     </footer>
   </section>
 
+  <!-- ===== Entraînement libre ===== -->
+  <section id="screen-free" class="screen" hidden>
+    <header class="quiz-head">
+      <button type="button" id="btn-free-quit" class="icon-btn" aria-label="Fermer">✕</button>
+      <h1 class="free-title">Entraînement libre</h1>
+    </header>
+
+    <main class="free-body">
+      <div class="segmented" role="radiogroup">
+        <label><input type="radio" name="free-clef" value="sol"><span id="free-chip-sol"></span></label>
+        <label><input type="radio" name="free-clef" value="fa"><span id="free-chip-fa"></span></label>
+      </div>
+      <div id="free-staff" class="free-staff"></div>
+      <div id="free-info" class="free-info" aria-live="polite"></div>
+      <div class="acc-row">
+        <button type="button" class="choice small" data-free-acc="-1">bémol</button>
+        <button type="button" class="choice small" data-free-acc="0">naturel</button>
+        <button type="button" class="choice small" data-free-acc="1">dièse</button>
+      </div>
+      <div id="free-keyboard" class="free-keyboard"></div>
+      <p class="legend"><span class="dot"></span>do central</p>
+    </main>
+  </section>
+
   <!-- ===== Résultats ===== -->
   <section id="screen-results" class="screen" hidden>
     <main class="results-body">
@@ -148,6 +182,7 @@
   <script src="../js/dessin.js"></script>
   <script src="exercices.js"></script>
   <script src="lecons.js"></script>
+  <script src="libre.js"></script>
   <script src="jeu.js"></script>
 </body>
 </html>

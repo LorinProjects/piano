@@ -61,6 +61,9 @@ installer sur le téléphone (application web installable, utilisable hors conne
      les interlignes, un récapitulatif et un bouton « S'entraîner » (exercice A en clé de sol) ;
   3. *La clé de fa* : même principe à partir du repère Fa.
   Une leçon terminée est cochée ✓ sur l'accueil.
+- **Entraînement libre** (« Clavier et portée ») : sans question ni score. On touche une touche
+  du clavier et la note apparaît sur la portée (les deux écritures pour une touche noire) ;
+  on touche la portée et la touche s'allume. Boutons ♭ / naturel / ♯ pour altérer la note.
 - On coche les exercices, les clés, les **notes** à travailler (Do … Si), les options,
   puis « Commencer ».
 - Seule la question est affichée ; on répond en touchant :
@@ -110,6 +113,7 @@ force les téléphones à tout recharger ; sinon la nouvelle version arrive au l
 - `jeu/exercices.js`: questions possibles, tirage, vérification des réponses (sans affichage).
 - `jeu/jeu.js`: interactions, sons, progression.
 - `jeu/lecons.js`: contenu et affichage des cours.
+- `jeu/libre.js`: entraînement libre (clavier ↔ portée).
 - `jeu/sw.js`, `jeu/manifest.webmanifest`, `jeu/icones/`: installation sur téléphone et mode hors connexion.
 - `outils/fichier-unique.py`: construit la version « un seul fichier » du jeu (`dist/`).
 

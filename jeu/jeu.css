@@ -494,6 +494,23 @@ input:checked + .switch::after { transform: translateX(20px); }
 .note.dim { fill: #b3b8c0; }
 .note.dim .ledger-line { stroke: #b3b8c0; }
 
+/* ---------- Entraînement libre ---------- */
+
+.free-badge { background: var(--blue); font-size: 22px; }
+.free-title { font-size: 20px; }
+.free-body { flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 8px 20px calc(18px + env(safe-area-inset-bottom)); }
+.free-body .segmented .clef-icon { width: auto; height: 24px; fill: currentColor; }
+.free-staff .staff { display: block; width: 100%; max-height: 30vh; }
+.free-info { min-height: 92px; text-align: center; }
+.free-name { font-size: 34px; font-weight: 800; color: var(--accent); }
+.free-where { margin: 2px 0 0; font-size: 16px; font-weight: 700; }
+.free-hint { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+.free-keyboard { margin-top: auto; }
+.free-keyboard .keyboard { display: block; width: 100%; }
+.free-keyboard .keyboard rect { cursor: pointer; }
+.free-body .legend { margin: 0; }
+.free-body .choice:disabled { opacity: .45; cursor: default; }
+
 /* ---------- Résultats ---------- */
 
 .results-body {

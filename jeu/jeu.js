@@ -12,6 +12,7 @@ const DEFAULT_SETTINGS = {
   accidentals: false,
   sound: true,
   length: 10,
+  freeClef: 'sol',
 };
 const DEFAULT_PROGRESS = { xp: 0, streak: 0, lastDay: null, bestCombo: 0, sessions: 0, questions: {}, lessons: {} };
 const XP_FIRST_TRY = 10;
@@ -610,6 +611,7 @@ function init() {
   $('#q-answer').addEventListener('click', onAnswerTap);
   $('#q-visual').addEventListener('click', onAnswerTap);
   initLessons();
+  initFree();
 
   if ('serviceWorker' in navigator && window.isSecureContext && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
